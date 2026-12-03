@@ -28,6 +28,12 @@ SwiftData vs UserDefaults. SwiftData holds structured data that grows and needs 
 
 Service behind a protocol. The view models depend on a protocol, not the real service, so tests and previews can inject a mock instead of calling the network.
 
+In both cases the feed shows the last saved articles for that category, newest first. The error screen only appears if nothing has been saved for that category yet.
+
+Refreshing. Pull to refresh clears the in-memory cache first, so it always fetches fresh headlines instead of returning the cached copy. This is covered by a unit test using MockNewsService.
+
+CachedArticle is a separate model from Bookmark. Cached articles are temporary and replaced on every fetch, while bookmarks belong to the user and are only removed when they choose.
+
 The API key stays out of the repository. It lives in a git-ignored Config.swift (see Setup below).
 
 
