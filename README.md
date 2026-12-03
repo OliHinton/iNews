@@ -34,6 +34,8 @@ Refreshing. Pull to refresh clears the in-memory cache first, so it always fetch
 
 CachedArticle is a separate model from Bookmark. Cached articles are temporary and replaced on every fetch, while bookmarks belong to the user and are only removed when they choose.
 
+Two cache layers instead of one. A short-lived memory cache keeps the app fast and saves API calls, and a SwiftData cache keeps the app usable offline. Each does one job, so neither has to be both fast and permanent.
+
 The API key stays out of the repository. It lives in a git-ignored Config.swift (see Setup below).
 
 
